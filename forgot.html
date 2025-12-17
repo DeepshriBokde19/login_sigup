@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="home.css">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="form-container">
+      <div class="form-box">
+        <h2>Reset Password</h2>
+        <form id="forgotForm">
+          <div class="input-box">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="resetEmail" placeholder="Enter your registered email" required>
+          </div>
+          <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="newPassword" placeholder="Enter new password" required>
+          </div>
+          <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="confirmNewPassword" placeholder="Confirm new password" required>
+          </div>
+          <button type="submit" class="btn">Reset Password</button>
+          <p><a href="index.html">Back to Login</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("forgotForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById("resetEmail").value;
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmNewPassword = document.getElementById("confirmNewPassword").value;
+
+      if (newPassword !== confirmNewPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Save new password (simulate database using localStorage)
+      localStorage.setItem(email, newPassword);
+      alert("Password reset successful! You can now login with your new password.");
+      window.location.href = "index.html"; // go back to login
+    });
+  </script>
+</body>
+</html>
